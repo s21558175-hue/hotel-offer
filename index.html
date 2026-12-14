@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>होटल डिस्काउंट</title>
+<style>
+  body{margin:0;background:#f3f7f4;color:#17332b;font-family:system-ui,sans-serif;padding:24px 16px;line-height:1.6}
+  main{max-width:380px;margin:auto;text-align:center}
+  .ticket{background:#fff;border:3px dashed #f2b441;border-radius:14px;padding:20px}
+  .off{font-size:3.2rem;font-weight:800;margin:0}
+  .code{font-size:1.4rem;font-weight:700;letter-spacing:2px}
+  a{display:block;margin-top:20px;padding:15px;border-radius:10px;background:#0f6b52;color:#fff;text-decoration:none;font-weight:700}
+  small{display:block;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="name"></h1>
+  <div class="ticket">
+    <p class="off" id="off"></p>
+    <p>आपके बिल पर छूट</p>
+    <p class="code" id="code"></p>
+    <p id="date"></p>
+    <small>बिल भरते समय यह स्क्रीन काउंटर पर दिखाएँ।</small>
+  </div>
+  <a id="review" target="_blank" rel="noopener">⭐ Google पर अपनी राय दें</a>
+  <small>रिव्यू देना आपकी मर्ज़ी है। छूट रिव्यू पर निर्भर नहीं है।</small>
+</main>
+<script>
+  // सिर्फ़ ये 4 चीज़ें बदलें
+  const HOTEL = "Dakshin Bhojnam";
+  const DISCOUNT = "10% OFF";
+  const CODE = "SWAGAT10";
+  const PLACE_ID = "YOUR_PLACE_ID";
+
+  document.getElementById("name").textContent = HOTEL;
+  document.getElementById("off").textContent = DISCOUNT;
+  document.getElementById("code").textContent = CODE;
+  document.getElementById("date").textContent = "तारीख: " + new Date().toLocaleDateString("hi-IN");
+  document.getElementById("review").href =
+    "https://search.google.com/local/writereview?placeid=" + PLACE_ID;
+</script>
+</body>
+</html>
